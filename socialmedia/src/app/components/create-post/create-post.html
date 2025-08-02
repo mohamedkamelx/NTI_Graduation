@@ -1,0 +1,51 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">
+            <i class="fas fa-plus-circle me-2"></i>Create New Post
+          </h4>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="postForm" (ngSubmit)="submitPostForm(postForm)">
+            <div class="mb-3">
+              <label for="postText" class="form-label">
+                <i class="fas fa-edit me-1"></i>What's on your mind?
+              </label>
+              <textarea
+                class="form-control"
+                id="postText"
+                formControlName="txt"
+                rows="4"
+                placeholder="Share your thoughts..."
+                [ngClass]="{'is-invalid': postForm.get('txt')?.touched && postForm.get('txt')?.invalid}">
+              </textarea>
+            <label for="postImg" class="form-label">
+                <i class="fas fa-edit me-1"></i>Put image url here
+              </label>
+              <textarea
+                class="form-control"
+                id="postimg"
+                formControlName="img"
+                rows="4"
+                placeholder="image URL">
+              </textarea>
+              <div class="invalid-feedback" *ngIf="postForm.get('txt')?.hasError('required') && postForm.get('txt')?.touched">
+                Please enter some text for your post.
+              </div>
+            </div>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <button type="button" class="btn btn-outline-secondary me-md-2" (click)="cancel()">
+                <i class="fas fa-arrow-left me-1"></i>Cancel
+              </button>
+              <button type="submit" class="btn btn-primary" [disabled]="postForm.invalid">
+                <i class="fas fa-paper-plane me-1"></i>Create Post
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

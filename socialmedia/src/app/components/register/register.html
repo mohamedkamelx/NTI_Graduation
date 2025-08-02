@@ -1,0 +1,138 @@
+<!-- register.html -->
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow mt-5">
+        <div class="card-body p-4">
+          
+          <!-- Header -->
+          <div class="text-center mb-4">
+            <h2 class="card-title">Create New Account</h2>
+            <p class="text-muted">Join us today</p>
+          </div>
+
+          <!-- Success Alert -->
+          <div *ngIf="successMessage" class="alert alert-success" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            {{ successMessage }}
+          </div>
+
+          <!-- Error Alert -->
+          <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>
+            {{ errorMessage }}
+          </div>
+
+          <!-- Registration Form -->
+          <form [formGroup]="RegisterForm" (ngSubmit)="submitRegForm(RegisterForm)" novalidate>
+            
+            <!-- Username Field -->
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input 
+                type="text" 
+                class="form-control"
+                [class.is-invalid]="RegisterForm.get('username')?.invalid && (RegisterForm.get('username')?.dirty || RegisterForm.get('username')?.touched)"
+                [class.is-valid]="RegisterForm.get('username')?.valid && (RegisterForm.get('username')?.dirty || RegisterForm.get('username')?.touched)"
+                id="username" 
+                formControlName="username"
+                placeholder="Enter username"
+              >
+              <div class="invalid-feedback" *ngIf="RegisterForm.get('username')?.invalid && (RegisterForm.get('username')?.dirty || RegisterForm.get('username')?.touched)">
+                <div *ngIf="RegisterForm.get('username')?.hasError('required')">
+                  Username is required
+                </div>
+                <div *ngIf="RegisterForm.get('username')?.hasError('minlength')">
+                  Username must be at least 3 characters long
+                </div>
+              </div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <div class="input-group">
+                <input 
+                  [type]="showPassword ? 'text' : 'password'"
+                  class="form-control"
+                  [class.is-invalid]="RegisterForm.get('password')?.invalid && (RegisterForm.get('password')?.dirty || RegisterForm.get('password')?.touched)"
+                  [class.is-valid]="RegisterForm.get('password')?.valid && (RegisterForm.get('password')?.dirty || RegisterForm.get('password')?.touched)"
+                  id="password" 
+                  formControlName="password"
+                  placeholder="Enter password"
+                >
+                <button 
+                  class="btn btn-outline-secondary" 
+                  type="button" 
+                  (click)="togglePasswordVisibility()"
+                >
+                  <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                </button>
+              </div>
+              <div class="invalid-feedback d-block" *ngIf="RegisterForm.get('password')?.invalid && (RegisterForm.get('password')?.dirty || RegisterForm.get('password')?.touched)">
+                <div *ngIf="RegisterForm.get('password')?.hasError('required')">
+                  Password is required
+                </div>
+                <div *ngIf="RegisterForm.get('password')?.hasError('minlength')">
+                  Password must be at least 6 characters long
+                </div>
+              </div>
+            </div>
+
+            <!-- Confirm Password Field -->
+            <div class="mb-3">
+              <label for="passwordconfirm" class="form-label">Confirm Password</label>
+              <div class="input-group">
+                <input 
+                  [type]="showConfirmPassword ? 'text' : 'password'"
+                  class="form-control"
+                  [class.is-invalid]="(RegisterForm.get('passwordconfirm')?.invalid || RegisterForm.hasError('passwordMismatch')) && (RegisterForm.get('passwordconfirm')?.dirty || RegisterForm.get('passwordconfirm')?.touched)"
+                  [class.is-valid]="RegisterForm.get('passwordconfirm')?.valid && !RegisterForm.hasError('passwordMismatch') && (RegisterForm.get('passwordconfirm')?.dirty || RegisterForm.get('passwordconfirm')?.touched)"
+                  id="passwordconfirm" 
+                  formControlName="passwordconfirm"
+                  placeholder="Re-enter password"
+                >
+                <button 
+                  class="btn btn-outline-secondary" 
+                  type="button" 
+                  (click)="toggleConfirmPasswordVisibility()"
+                >
+                  <i [class]="showConfirmPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+                </button>
+              </div>
+              <div class="invalid-feedback d-block" *ngIf="(RegisterForm.get('passwordconfirm')?.invalid || RegisterForm.hasError('passwordMismatch')) && (RegisterForm.get('passwordconfirm')?.dirty || RegisterForm.get('passwordconfirm')?.touched)">
+                <div *ngIf="RegisterForm.get('passwordconfirm')?.hasError('required')">
+                  Password confirmation is required
+                </div>
+                <div *ngIf="RegisterForm.hasError('passwordMismatch')">
+                  Passwords do not match
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+              <button 
+                type="submit" 
+                class="btn btn-primary btn-lg"
+                [disabled]="isLoading || RegisterForm.invalid"
+              >
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+                <i *ngIf="!isLoading" class="fas fa-user-plus me-2"></i>
+                {{ isLoading ? 'Creating account...' : 'Create Account' }}
+              </button>
+            </div>
+          </form>
+
+          <!-- Login Link -->
+          <div class="text-center mt-4 pt-3 border-top">
+            <p class="mb-0">Already have an account? 
+              <a routerLink="/login" class="text-decoration-none">Sign in here</a>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

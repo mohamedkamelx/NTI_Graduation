@@ -1,0 +1,59 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <!-- Create Post Button -->
+      <div class="mb-4 text-center">
+        <button class="btn btn-primary btn-lg shadow-sm fw-medium" [routerLink]="['/create-post']">
+          <i class="fas fa-plus-circle me-2"></i>Create New Post
+        </button>
+      </div>
+
+      <!-- Posts Loop -->
+      <div *ngFor="let post of myposts" class="card mb-4 border-0 shadow-sm rounded-3">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center mb-3">
+            <img [src]="post.userId.profileImg || 'https://png.pngtree.com/png-vector/20221110/ourmid/pngtree-silhouette-of-anonymous-man-in-mugshot-lineup-isolated-on-white-background-png-image_6441511.png'" 
+                 class="rounded-circle me-3 border" 
+                 alt="User Avatar" 
+                 width="50" 
+                 height="50"
+                 style="object-fit: cover;">
+            <div>
+              <h5 class="mb-0 fw-semibold">{{ post.userId.username }}</h5>
+              <small class="text-muted">{{ post.sharetime | date:'medium' }}</small>
+            </div>
+          </div>
+          <p class="card-text text-dark">{{ post.text }}</p>
+          <img *ngIf="post.post_image" [src]="post.post_image " 
+                 width="150" 
+                 height="150"
+                 style="object-fit: cover;">
+        </div>
+
+        <!-- Like and Comment Section -->
+        <div class="card-footer bg-light border-top-0 pt-2 pb-3">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1" 
+                      [class.text-danger]="post.isliked"
+                      [class.btn-danger]="post.isliked"
+                      [class.text-white]="post.isliked"
+                      (click)="toggleLike(post)"
+                      style="transition: all 0.3s ease;">
+                <i class="fas fa-heart me-1"></i> {{ post.likecount }} Likes
+              </button>
+              <button class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1" 
+                      [routerLink]="['/postdetails', post._id]"
+                      style="transition: all 0.3s ease;">
+                <i class="fas fa-comment me-1"></i> {{ post.commentscount }} Comments
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Include Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
